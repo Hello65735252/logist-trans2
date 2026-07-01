@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Логист-Транс | Главная</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrapper">
+  <header class="header">
+    <div class="header-inner wrapper">
+      <div class="logo">ЛОГИСТ <span>ТРАНС</span></div>
+      <nav class="nav">
+        <a href="#" class="active">Главная</a>
+        <a href="#" id="navCalc">Калькулятор</a>
+        <a href="#" id="navTracking">Трекинг</a>
+        <a href="#">Тарифы</a>
+        <a href="#">Услуги</a>
+        <a href="#">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section style="background: white; border-radius: 32px; padding: 36px 30px; margin: 30px 0;">
+      <h2 style="margin-bottom: 18px; color: #0b1a2e;">О компании</h2>
+      <div class="about-text">
+        <p><strong>Логист-Транс</strong> — это надёжный партнёр в сфере грузоперевозок по России и странам СНГ. Мы работаем с 2012 года и за это время перевезли более 150 000 тонн грузов различной сложности. Наша миссия — сделать логистику простой, прозрачной и доступной для каждого бизнеса.</p>
+        <p style="margin-top: 16px;">В штате компании более 200 сотрудников, включая экспедиторов, логистов и специалистов по таможенному оформлению. Мы используем современную систему управления транспортом (TMS), которая позволяет оптимизировать маршруты и сокращать время доставки в среднем на 15%.</p>
+        <p style="margin-top: 16px;">Наш автопарк насчитывает более 120 единиц техники: от фургонов до тягачей с прицепами. Все транспортные средства проходят регулярное техническое обслуживание и оснащены системами спутникового мониторинга. Это гарантирует сохранность груза и соблюдение температурного режима для чувствительных товаров.</p>
+        <p style="margin-top: 16px;">Мы гордимся тем, что 92% наших клиентов возвращаются к нам снова. Среди постоянных партнёров — крупные ритейлеры, производственные предприятия и интернет-магазины. Для каждого клиента мы разрабатываем индивидуальные условия сотрудничества, включая гибкую систему скидок и отсрочку платежа.</p>
+        <p style="margin-top: 16px;">Логист-Транс также активно участвует в экологических инициативах: мы оптимизируем маршруты для снижения выбросов CO₂ и используем топливо с улучшенными экологическими характеристиками. Наша цель — стать «зелёным» лидером в отрасли к 2027 году.</p>
+      </div>
+    </section>
+
+    <div class="calc-track-grid">
+      <div class="card">
+        <h3>Рассчитать доставку</h3>
+        <label>Откуда</label>
+        <select id="fromCityMain">
+          <option>Санкт-Петербург</option>
+          <option>Москва</option>
+          <option>Новосибирск</option>
+        </select>
+        <label>Куда</label>
+        <select id="toCityMain">
+          <option>Москва</option>
+          <option>Санкт-Петербург</option>
+          <option>Новосибирск</option>
+        </select>
+        <div class="inline-flex">
+          <div><label>Вес (кг)</label><input type="number" id="weightMain" value="5" min="1"></div>
+          <div><label>Размер посылки</label>
+            <select id="sizeMain">
+              <option value="конверт">Конверт (34x27x2 см)</option>
+              <option value="коробS">Короб S (23x19x10 см)</option>
+              <option value="коробXS">Короб XS (17x12x9 см)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn" id="calcMainBtn">Рассчитать</button>
+        <div class="result-box" id="calcMainResult">Ориентировочная стоимость: 0 руб.</div>
+        <p style="margin-top: 12px; font-size:0.9rem;">
+          <a href="#" id="gotoFullCalc" style="color:#0b1a2e; font-weight:600;">Перейти в полный калькулятор →</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Отследить посылку</h3>
+        <label>Номер заказа</label>
+        <input type="text" id="trackInputMain" placeholder="Введите номер накладной" value="LOG-2026-003">
+        <button class="btn" id="trackMainBtn">Отследить</button>
+        <div class="result-box" id="trackMainResult">
+          <div><span class="track-status in-transit">В пути</span>  •  Москва → Санкт-Петербург</div>
+          <div style="margin-top: 8px;">Текущее место: Сортировочный центр, г. Тверь</div>
+          <div>Ожидаемая доставка: 03.07.2026</div>
+          <div style="margin-top: 8px; background: #dce6f2; padding: 8px 14px; border-radius: 40px;">Статус: Принят → Транзит → Прибыл в регион</div>
+        </div>
+        <p style="margin-top: 12px; font-size:0.9rem; color:#4b6589;">Где найти номер заказа? Посмотрите в накладной или письме.</p>
+      </div>
+    </div>
+
+    <section style="background: white; border-radius: 32px; padding: 36px 30px; margin: 30px 0;">
+      <h2 style="margin-bottom: 6px; color: #0b1a2e;">Для покупателей</h2>
+      <p style="color: #4b6589; margin-bottom: 10px;">Сервисы, которые делают заказ удобным и безопасным</p>
+      <div class="buyer-grid">
+        <div class="buyer-card">
+          <h4>Оплата при получении</h4>
+          <p>Покупателю удобнее платить по факту, а не заранее. Оплата наличными или картой при получении заказа.</p>
+          <span class="tag">Без предоплаты</span>
+        </div>
+        <div class="buyer-card">
+          <h4>Возврат товара</h4>
+          <p>Клиенты чаще совершают повторные покупки, если смогли легко вернуть товар. Простая процедура возврата в течение 14 дней.</p>
+          <span class="tag">14 дней</span>
+          <span class="tag">Бесплатный возврат</span>
+        </div>
+        <div class="buyer-card">
+          <h4>Бесплатная примерка</h4>
+          <p>Возможность примерить товар перед покупкой повышает конверсию и доверие к магазину.</p>
+          <div class="features-row">
+            <span class="feature">Уведомления</span>
+            <span class="feature">Оповещаем о доставке</span>
+          </div>
+          <div class="features-row" style="margin-top: 6px;">
+            <span class="feature">Удобное получение</span>
+            <span class="feature">Пункт выдачи / курьер</span>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #e5edf5;">
+        <span style="background: #eef4fa; border-radius: 40px; padding: 8px 22px; font-weight: 500;">Бесплатная доставка при заказе от 5000 ₽</span>
+        <span style="background: #eef4fa; border-radius: 40px; padding: 8px 22px; font-weight: 500;">Страховка груза в подарок</span>
+        <span style="background: #eef4fa; border-radius: 40px; padding: 8px 22px; font-weight: 500;">Круглосуточная поддержка</span>
+      </div>
+    </section>
+
+    <section style="background: #eef4fa; border-radius: 32px; padding: 36px 30px; margin: 30px 0;">
+      <h2 style="margin-bottom: 18px; color: #0b1a2e;">Свяжитесь с нами</h2>
+      <div class="contact-grid">
+        <div>
+          <p><strong>Телефон:</strong> 8 (800) 555-23-23</p>
+          <p><strong>Email:</strong> info@logistrans.ru</p>
+          <p><strong>Адрес:</strong> г. Москва, ул. Логистов, д. 12</p>
+          <p><strong>Часы работы:</strong> Пн–Пт 9:00 – 20:00</p>
+          <div style="margin-top: 24px; background: white; padding: 18px; border-radius: 24px;">
+            <p>Напишите нам в Telegram или WhatsApp — ответим в течение 15 минут.</p>
+          </div>
+        </div>
+        <div>
+          <label>Ваше имя</label>
+          <input type="text" placeholder="Иван Иванов">
+          <label>Email или телефон</label>
+          <input type="text" placeholder="example@mail.ru">
+          <label>Сообщение</label>
+          <textarea rows="3" style="width:100%; padding:12px; border-radius:20px; border:1px solid #d3dfeb; background:#f9fcff; resize:vertical;" placeholder="Опишите вашу задачу..."></textarea>
+          <button class="btn" style="margin-top: 12px;">Отправить сообщение</button>
+        </div>
+      </div>
+    </section>
+
+    <section style="background: white; border-radius: 32px; padding: 28px 24px; margin: 30px 0;">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+        <h3 style="margin-bottom: 12px;">Популярные тарифы</h3>
+        <a href="#" id="gotoCalcFromTariff" style="background: #0b1a2e; color:white; padding: 10px 22px; border-radius: 40px; text-decoration: none; font-weight: 600;">Хотите узнать точную стоимость? →</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Направление</th><th>До 500 кг</th><th>500–1500 кг</th><th>от 1500 кг</th><th>Срок</th></tr></thead>
+          <tbody>
+            <tr><td>Москва – Санкт-Петербург</td><td>9 500 руб.</td><td>14 200 руб.</td><td>18 900 руб.</td><td>1–2 дня</td></tr>
+            <tr><td>Москва – Екатеринбург</td><td>21 000 руб.</td><td>29 500 руб.</td><td>38 000 руб.</td><td>3–4 дня</td></tr>
+            <tr><td>Санкт-Петербург – Новосибирск</td><td>34 000 руб.</td><td>47 000 руб.</td><td>59 000 руб.</td><td>5–6 дней</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-muted" style="margin-top: 12px;">Действуют скидки для постоянных клиентов до 12%.</p>
+    </section>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 25px; margin: 30px 0;">
+      <div class="card"><h3>Надёжность</h3><p>Страхование груза, контроль на всех этапах.</p></div>
+      <div class="card"><h3>Скорость</h3><p>Оптимальные маршруты и современный парк.</p></div>
+      <div class="card"><h3>Поддержка</h3><p>Личный менеджер 24/7 для каждого клиента.</p></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrapper footer-grid">
+      <div><h4>ЛОГИСТ ТРАНС</h4><p style="font-size:0.9rem;">Надёжные перевозки с 2012 года.</p></div>
+      <div><h4>Быстрые ссылки</h4><a href="#">Калькулятор</a><a href="#">Трекинг</a><a href="#">Тарифы</a></div>
+      <div><h4>Помощь</h4><a href="#">Вопросы и ответы</a><a href="#">Документы</a></div>
+      <div><h4>Контакты</h4><a href="#">8 (800) 555-23-23</a><a href="#">info@logistrans.ru</a></div>
+    </div>
+    <div style="text-align: center; padding-top: 30px; border-top: 1px solid #1e3350; margin-top: 30px; font-size: 0.9rem;">© 2026 Логист-Транс. Все права защищены.</div>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
